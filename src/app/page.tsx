@@ -1,7 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useLayoutEffect } from "react";
-import { useTranslation } from "react-i18next";
 import { useTheme } from "next-themes";
 import { useGlobalStore } from "@/store/global";
 import { useSettingStore } from "@/store/setting";
@@ -18,7 +17,6 @@ const History = dynamic(() => import("@/components/History"));
 const Knowledge = dynamic(() => import("@/components/Knowledge"));
 
 function Home() {
-  const { t } = useTranslation();
   const {
     openSetting,
     setOpenSetting,
@@ -45,11 +43,7 @@ function Home() {
         <FinalReport />
       </main>
       <footer className="my-4 text-center text-sm text-gray-600 print:hidden">
-        <a href="https://github.com/u14app/" target="_blank">
-          {t("copyright", {
-            name: "U14App",
-          })}
-        </a>
+        <div className="mt-1">探博科技</div>
       </footer>
       <aside className="print:hidden">
         <Setting open={openSetting} onClose={() => setOpenSetting(false)} />
